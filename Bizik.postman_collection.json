@@ -1,0 +1,716 @@
+{
+  "info": {
+    "name": "Bizik API v1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{apiKey}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://webservice.bizik.ir/v1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Public",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/health",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "OpenAPI",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/openapi.json",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "WSDL",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/soap?wsdl",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "REST",
+      "item": [
+        {
+          "name": "GET /account/balance",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/account/balance",
+            "description": "balance:read | reports:read",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /messages/quote",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/messages/quote",
+            "description": "sms:single:send",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"to\": \"{{mobile}}\",\n  \"text\": \"سفارش ثبت شد.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "POST /messages",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/messages",
+            "description": "sms:single:send",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"to\": \"{{mobile}}\",\n  \"text\": \"سفارش ثبت شد.\",\n  \"costConfirmation\": {\n    \"confirmed\": true,\n    \"costAmount\": {{amount}}\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotencyKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "POST /messages/batch/quote",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/messages/batch/quote",
+            "description": "sms:batch:send",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipients\": [\n    \"{{mobile}}\",\n    \"{{mobile2}}\"\n  ],\n  \"text\": \"زمان مراجعه تغییر کرد.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "POST /messages/batch",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/messages/batch",
+            "description": "sms:batch:send",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipients\": [\n    \"{{mobile}}\",\n    \"{{mobile2}}\"\n  ],\n  \"text\": \"زمان مراجعه تغییر کرد.\",\n  \"costConfirmation\": {\n    \"confirmed\": true,\n    \"costAmount\": {{amount}}\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotencyKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "POST /text/review",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/text/review",
+            "description": "text:review",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"زمان مراجعه فرداست.\",\n  \"clientMessageId\": \"crm-741\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotencyKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "POST /otp/quote",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/otp/quote",
+            "description": "otp:send",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"to\": \"{{mobile}}\",\n  \"templateId\": {{templateId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "POST /otp/send",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/otp/send",
+            "description": "otp:send",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"to\": \"{{mobile}}\",\n  \"templateId\": {{templateId}},\n  \"costConfirmation\": {\n    \"confirmed\": true,\n    \"costAmount\": {{amount}}\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotencyKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "POST /otp/verify",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/otp/verify",
+            "description": "otp:verify",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"challengeId\": \"{{challengeId}}\",\n  \"code\": \"{{code}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotencyKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET /requests/{{requestId}}",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/requests/{{requestId}}",
+            "description": "reports:read",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /messages/{{requestId}}/delivery",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/messages/{{requestId}}/delivery",
+            "description": "delivery:read",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /inbound/messages?afterId=0&limit=100",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/inbound/messages?afterId=0&limit=100",
+            "description": "inbound:read",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /commerce/integrations",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/commerce/integrations",
+            "description": "commerce:read",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /commerce/integrations",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/commerce/integrations",
+            "description": "commerce:write",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"فروشگاه اصلی\",\n  \"type\": \"woocommerce\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotencyKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        {
+          "name": "POST /commerce/events/order-completed",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/commerce/events/order-completed",
+            "description": "commerce:write",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"integrationId\": {{integrationId}},\n  \"eventId\": \"{{eventId}}\",\n  \"occurredAt\": \"2026-12-19T08:30:00Z\",\n  \"customer\": {\n    \"mobile\": \"{{mobile}}\",\n    \"firstName\": \"سارا\",\n    \"lastName\": \"نمونه\",\n    \"email\": \"shopper@example.com\"\n  },\n  \"order\": {\n    \"externalId\": \"{{externalId}}\",\n    \"currency\": \"IRT\",\n    \"total\": 900000,\n    \"subtotal\": 950000,\n    \"discountTotal\": 50000,\n    \"shippingTotal\": 0,\n    \"taxTotal\": 0,\n    \"paymentMethod\": \"online\",\n    \"completedAt\": \"2026-12-19T08:30:00Z\"\n  },\n  \"items\": [\n    {\n      \"productExternalId\": \"501\",\n      \"productName\": \"کالای نمونه\",\n      \"sku\": \"SKU-501\",\n      \"category\": \"کتاب\",\n      \"quantity\": 2,\n      \"unitPrice\": 450000,\n      \"lineTotal\": 900000\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotencyKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "SOAP",
+      "item": [
+        {
+          "name": "GetBalance",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/soap",
+            "description": "balance:read | reports:read",
+            "body": {
+              "mode": "raw",
+              "raw": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns=\"urn:bizik:sms:v1\">\n<s:Body><GetBalance></GetBalance></s:Body>\n</s:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "SOAPAction",
+                "value": "\"urn:bizik:sms:v1/GetBalance\""
+              },
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ]
+          }
+        },
+        {
+          "name": "QuoteMessage",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/soap",
+            "description": "sms:single:send",
+            "body": {
+              "mode": "raw",
+              "raw": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns=\"urn:bizik:sms:v1\">\n<s:Body><QuoteMessage><to>{{mobile}}</to><text>سفارش ثبت شد.</text></QuoteMessage></s:Body>\n</s:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "SOAPAction",
+                "value": "\"urn:bizik:sms:v1/QuoteMessage\""
+              },
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ]
+          }
+        },
+        {
+          "name": "SendMessage",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/soap",
+            "description": "sms:single:send",
+            "body": {
+              "mode": "raw",
+              "raw": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns=\"urn:bizik:sms:v1\">\n<s:Body><SendMessage><to>{{mobile}}</to><text>سفارش ثبت شد.</text><costConfirmation><confirmed>true</confirmed><costAmount>{{amount}}</costAmount></costConfirmation></SendMessage></s:Body>\n</s:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "SOAPAction",
+                "value": "\"urn:bizik:sms:v1/SendMessage\""
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotencyKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ]
+          }
+        },
+        {
+          "name": "QuoteBatch",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/soap",
+            "description": "sms:batch:send",
+            "body": {
+              "mode": "raw",
+              "raw": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns=\"urn:bizik:sms:v1\">\n<s:Body><QuoteBatch><recipients>{{mobile}}</recipients><recipients>{{mobile2}}</recipients><text>زمان مراجعه تغییر کرد.</text></QuoteBatch></s:Body>\n</s:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "SOAPAction",
+                "value": "\"urn:bizik:sms:v1/QuoteBatch\""
+              },
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ]
+          }
+        },
+        {
+          "name": "SendBatch",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/soap",
+            "description": "sms:batch:send",
+            "body": {
+              "mode": "raw",
+              "raw": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns=\"urn:bizik:sms:v1\">\n<s:Body><SendBatch><recipients>{{mobile}}</recipients><recipients>{{mobile2}}</recipients><text>زمان مراجعه تغییر کرد.</text><costConfirmation><confirmed>true</confirmed><costAmount>{{amount}}</costAmount></costConfirmation></SendBatch></s:Body>\n</s:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "SOAPAction",
+                "value": "\"urn:bizik:sms:v1/SendBatch\""
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotencyKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ]
+          }
+        },
+        {
+          "name": "ReviewText",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/soap",
+            "description": "text:review",
+            "body": {
+              "mode": "raw",
+              "raw": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns=\"urn:bizik:sms:v1\">\n<s:Body><ReviewText><text>زمان مراجعه فرداست.</text><clientMessageId>crm-741</clientMessageId></ReviewText></s:Body>\n</s:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "SOAPAction",
+                "value": "\"urn:bizik:sms:v1/ReviewText\""
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotencyKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ]
+          }
+        },
+        {
+          "name": "QuoteOtp",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/soap",
+            "description": "otp:send",
+            "body": {
+              "mode": "raw",
+              "raw": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns=\"urn:bizik:sms:v1\">\n<s:Body><QuoteOtp><to>{{mobile}}</to><templateId>{{templateId}}</templateId></QuoteOtp></s:Body>\n</s:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "SOAPAction",
+                "value": "\"urn:bizik:sms:v1/QuoteOtp\""
+              },
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ]
+          }
+        },
+        {
+          "name": "SendOtp",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/soap",
+            "description": "otp:send",
+            "body": {
+              "mode": "raw",
+              "raw": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns=\"urn:bizik:sms:v1\">\n<s:Body><SendOtp><to>{{mobile}}</to><templateId>{{templateId}}</templateId><costConfirmation><confirmed>true</confirmed><costAmount>{{amount}}</costAmount></costConfirmation></SendOtp></s:Body>\n</s:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "SOAPAction",
+                "value": "\"urn:bizik:sms:v1/SendOtp\""
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotencyKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ]
+          }
+        },
+        {
+          "name": "VerifyOtp",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/soap",
+            "description": "otp:verify",
+            "body": {
+              "mode": "raw",
+              "raw": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns=\"urn:bizik:sms:v1\">\n<s:Body><VerifyOtp><challengeId>{{challengeId}}</challengeId><code>{{code}}</code></VerifyOtp></s:Body>\n</s:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "SOAPAction",
+                "value": "\"urn:bizik:sms:v1/VerifyOtp\""
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idempotencyKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GetRequest",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/soap",
+            "description": "reports:read",
+            "body": {
+              "mode": "raw",
+              "raw": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns=\"urn:bizik:sms:v1\">\n<s:Body><GetRequest><requestId>{{requestId}}</requestId></GetRequest></s:Body>\n</s:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "SOAPAction",
+                "value": "\"urn:bizik:sms:v1/GetRequest\""
+              },
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GetDelivery",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/soap",
+            "description": "delivery:read",
+            "body": {
+              "mode": "raw",
+              "raw": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns=\"urn:bizik:sms:v1\">\n<s:Body><GetDelivery><requestId>{{requestId}}</requestId></GetDelivery></s:Body>\n</s:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "SOAPAction",
+                "value": "\"urn:bizik:sms:v1/GetDelivery\""
+              },
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GetInbound",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/soap",
+            "description": "inbound:read",
+            "body": {
+              "mode": "raw",
+              "raw": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns=\"urn:bizik:sms:v1\">\n<s:Body><GetInbound><afterId>0</afterId><limit>100</limit></GetInbound></s:Body>\n</s:Envelope>",
+              "options": {
+                "raw": {
+                  "language": "xml"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "SOAPAction",
+                "value": "\"urn:bizik:sms:v1/GetInbound\""
+              },
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
