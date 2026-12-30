@@ -23,8 +23,9 @@
 <p>IP عمومی خروجی سرور را ثبت کنید. اگر آن را نمی‌دانید، یک درخواست مانده بفرستید و IP شناسایی‌شده را در پنل بررسی کنید. در صورت فعال بودن محدودیت کشور، تأیید IP ثابت به‌تنهایی کافی نیست. دسترسی هر سرویس به امکانات بستهٔ حساب هم بستگی دارد.</p>
 <h3>۲. کلید را روی سرور نگه دارید</h3><p>کلید کامل یک بار نمایش داده می‌شود. آن را به‌عنوان متغیر محرمانهٔ محیطی <code>BIZIK_API_KEY</code> به برنامه بدهید. کلید، متن خصوصی و کد ورود را در لاگ، آدرس، مخزن، مرورگر یا اپ عمومی قرار ندهید. «ایجاد مجدد API Key» کلید قبلی را باطل می‌کند. همهٔ مصرف‌کننده‌ها را به‌روزرسانی کنید.</p>
 <h3>۳. از همان سرور مانده بگیرید</h3><div dir="ltr"><bdi dir="ltr">GET /account/balance</bdi> &nbsp; <small>balance:read  |  reports:read</small></div><pre dir="ltr">BASE=https://webservice.bizik.ir/v1
-curl -sS &quot;$BASE/account/balance&quot; \
-  -H &quot;Authorization: Bearer $BIZIK_API_KEY&quot;</pre>
+: &quot;${BIZIK_API_KEY:?Set BIZIK_API_KEY}&quot;
+printf &#x27;Authorization: Bearer %s\n&#x27; &quot;$BIZIK_API_KEY&quot; |
+  curl -q -sS --header @- &quot;$BASE/account/balance&quot;</pre>
 <pre dir="ltr">{&quot;success&quot;:true,&quot;walletBalance&quot;:250000,
  &quot;smsBundleBalance&quot;:120,&quot;currency&quot;:&quot;IRT&quot;}</pre>
 <p>نمونه‌ها ممکن است فقط بخشی از پاسخ را نشان دهند. در این مثال ۲۵۰ هزار تومان در کیف پول و ۱۲۰ واحد در بسته مانده است. یکی از دو مجوز بالا کافی است.</p>
@@ -68,16 +69,20 @@ Idempotency-Key: shop-741-sms-01</pre>
 <a name="p5"></a><h2>ارسال یک پیامک</h2>
 <p>نمونهٔ cURL برای ثبت یک سفارش و نگهداری شناسهٔ پیگیری</p>
 <p>شمارهٔ نمونه را با موبایل آزمایشی خود عوض کنید. متن باید بین ۱ تا ۴۰۰۰ کاراکتر باشد. <code>sender</code> را به شکل رشته بفرستید یا خط پیش‌فرض مجاز و فعال داشته باشید.</p>
-<div dir="ltr"><bdi dir="ltr">POST /messages</bdi> &nbsp; <small>sms:single:send</small></div><pre dir="ltr">curl -sS &quot;$BASE/messages&quot; \
-  -H &quot;Authorization: Bearer $BIZIK_API_KEY&quot; \
+<div dir="ltr"><bdi dir="ltr">POST /messages</bdi> &nbsp; <small>sms:single:send</small></div><pre dir="ltr">BASE=https://webservice.bizik.ir/v1
+: &quot;${BIZIK_API_KEY:?Set BIZIK_API_KEY}&quot;
+printf &#x27;Authorization: Bearer %s\n&#x27; &quot;$BIZIK_API_KEY&quot; |
+  curl -q -sS --header @- &quot;$BASE/messages&quot; \
   -H &quot;Content-Type: application/json&quot; \
   -H &quot;Idempotency-Key: shop-741-sms-01&quot; \
   -d &#x27;{&quot;to&quot;:&quot;09XXXXXXXXX&quot;,&quot;text&quot;:&quot;سفارش شما ثبت شد.&quot;}&#x27;</pre>
 <pre dir="ltr">{&quot;success&quot;:true,&quot;status&quot;:&quot;pending_approval&quot;,&quot;orderId&quot;:741,
  &quot;requestId&quot;:&quot;bb2b1d46-630e-4be2-b9f8-a9af21f219be&quot;}</pre>
 <blockquote>با عبور از سقف ساعتی یا روزانهٔ حساب، اعتبار هنگام ثبت سفارش کسر می‌شود و سفارش با <code>202</code> و <code>pending_approval</code> در صف بررسی مدیر می‌ماند. با <code>requestId</code> پیگیری کنید و سفارش تازه نسازید.</blockquote>
-<h3>برآورد اختیاری پیش از ارسال</h3><div dir="ltr"><bdi dir="ltr">POST /messages/quote</bdi> &nbsp; <small>sms:single:send</small></div><pre dir="ltr">curl -sS &quot;$BASE/messages/quote&quot; \
-  -H &quot;Authorization: Bearer $BIZIK_API_KEY&quot; \
+<h3>برآورد اختیاری پیش از ارسال</h3><div dir="ltr"><bdi dir="ltr">POST /messages/quote</bdi> &nbsp; <small>sms:single:send</small></div><pre dir="ltr">BASE=https://webservice.bizik.ir/v1
+: &quot;${BIZIK_API_KEY:?Set BIZIK_API_KEY}&quot;
+printf &#x27;Authorization: Bearer %s\n&#x27; &quot;$BIZIK_API_KEY&quot; |
+  curl -q -sS --header @- &quot;$BASE/messages/quote&quot; \
   -H &quot;Content-Type: application/json&quot; \
   -d &#x27;{&quot;to&quot;:&quot;09XXXXXXXXX&quot;,&quot;text&quot;:&quot;سفارش شما ثبت شد.&quot;}&#x27;</pre>
 <pre dir="ltr">{&quot;success&quot;:true,&quot;quote&quot;:true,&quot;recipientCount&quot;:1,
@@ -121,7 +126,7 @@ Idempotency-Key: shop-741-sms-01</pre>
 </table>
 <p>تنها متغیر مجاز <code>id</code> رشته‌ای با ۱ تا ۲۰ رقم انگلیسی و بدون صفر ابتدایی است. هدر یکتایی را در ارسال بگذارید. در صورت نیاز همین بدنه را به <code>/messages/quote</code> بدهید. پترن را با <code>text</code>، <code>operationalType</code> یا ارسال گروهی ترکیب نکنید.</p>
 <a name="p8"></a><h2>ارسال و تأیید کد یک‌بارمصرف</h2>
-<p>در v1 بیزیک کد را می‌سازد و بررسی می‌کند. در <a href="https://www.bizik.ir/docs/webservice/v2">v2 با دسترسی محدود</a> برنامهٔ شما کد را تولید و بررسی می‌کند.</p>
+<p>در v1 بیزیک کد را می‌سازد و بررسی می‌کند. در <a href="https://www.bizik.ir/docs/webservice/v2">طرح v2</a>، ارسال OTP در دست آماده‌سازی است. برنامهٔ شما کد را می‌سازد و بررسی می‌کند.</p>
 <div dir="ltr"><bdi dir="ltr">POST /otp/send</bdi> &nbsp; <small>otp:send</small></div><pre dir="ltr">{&quot;to&quot;:&quot;09XXXXXXXXX&quot;,&quot;templateId&quot;:42}</pre>
 <p>برای ارسال مستقیم، شناسهٔ قالب تأییدشده و هدر یکتایی را بفرستید. از همان کلید API برای بررسی کد استفاده کنید. نمونهٔ پاسخ <code>201</code> را در ادامه می‌بینید.</p>
 <pre dir="ltr">{&quot;success&quot;:true,&quot;status&quot;:&quot;sent&quot;,&quot;expiresInSeconds&quot;:120,

@@ -60,3 +60,18 @@ test('all examples are shared between the web and repository guides', () => {
     }
   }
 });
+
+test('OTP rollout and authenticated cURL examples agree across both guides', () => {
+  for (const file of ['README.md', 'index.html']) {
+    const doc = read(file);
+    assert.match(doc, /طرح v2<\/a>، ارسال OTP در دست آماده‌سازی است/);
+    assert.match(doc, /برنامهٔ شما کد را می‌سازد و بررسی می‌کند/);
+    const authenticated = [...doc.matchAll(/<pre dir="ltr">([\s\S]*?)<\/pre>/g)]
+      .map(m => m[1]).filter(s => s.includes('curl ') && s.includes('BIZIK_API_KEY'));
+    assert.equal(authenticated.length, 3);
+    for (const sample of authenticated) {
+      assert.match(sample, /printf .*Authorization: Bearer %s\\n.*BIZIK_API_KEY.*\|\n\s*curl .*--header @-/);
+      assert.doesNotMatch(sample.slice(sample.indexOf('curl ')), /Authorization|BIZIK_API_KEY/);
+    }
+  }
+});
