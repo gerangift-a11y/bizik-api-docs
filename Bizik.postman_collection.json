@@ -1,7 +1,8 @@
 {
   "info": {
     "name": "Bizik API v1",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "راهنمای عملیاتی v1 برای REST و SOAP. هر درخواست را جداگانه اجرا کنید. ارسال واقعی اعتبار مصرف می‌کند. در REST برآورد اختیاری است. برای تکرار همان عملیات، کلید API، idempotencyKey و بدنه را ثابت نگه دارید. وضعیت دسترسی محدود v2 در https://www.bizik.ir/docs/webservice/v2"
   },
   "auth": {
     "type": "bearer",
@@ -72,7 +73,7 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/messages/quote",
-            "description": "sms:single:send",
+            "description": "sms:single:send — برآورد اختیاری، بدون ثبت سفارش.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"to\": \"{{mobile}}\",\n  \"text\": \"سفارش ثبت شد.\"\n}",
@@ -95,10 +96,10 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/messages",
-            "description": "sms:single:send",
+            "description": "sms:single:send — ارسال مستقیم با idempotencyKey پایدار. عبور از سقف حساب با کسر اعتبار و ثبت در صف بررسی مدیر همراه است (202).",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"to\": \"{{mobile}}\",\n  \"text\": \"سفارش ثبت شد.\",\n  \"costConfirmation\": {\n    \"confirmed\": true,\n    \"costAmount\": {{amount}}\n  }\n}",
+              "raw": "{\n  \"to\": \"{{mobile}}\",\n  \"text\": \"سفارش ثبت شد.\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -122,7 +123,7 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/messages/batch/quote",
-            "description": "sms:batch:send",
+            "description": "sms:batch:send — برآورد اختیاری، بدون ثبت سفارش.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"recipients\": [\n    \"{{mobile}}\",\n    \"{{mobile2}}\"\n  ],\n  \"text\": \"زمان مراجعه تغییر کرد.\"\n}",
@@ -145,10 +146,10 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/messages/batch",
-            "description": "sms:batch:send",
+            "description": "sms:batch:send — ارسال مستقیم با idempotencyKey پایدار. عبور از سقف حساب با کسر اعتبار و ثبت در صف بررسی مدیر همراه است (202).",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"recipients\": [\n    \"{{mobile}}\",\n    \"{{mobile2}}\"\n  ],\n  \"text\": \"زمان مراجعه تغییر کرد.\",\n  \"costConfirmation\": {\n    \"confirmed\": true,\n    \"costAmount\": {{amount}}\n  }\n}",
+              "raw": "{\n  \"recipients\": [\n    \"{{mobile}}\",\n    \"{{mobile2}}\"\n  ],\n  \"text\": \"زمان مراجعه تغییر کرد.\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -199,7 +200,7 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/otp/quote",
-            "description": "otp:send",
+            "description": "otp:send — برآورد اختیاری، بدون ثبت سفارش.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"to\": \"{{mobile}}\",\n  \"templateId\": {{templateId}}\n}",
@@ -222,10 +223,10 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/otp/send",
-            "description": "otp:send",
+            "description": "otp:send — ارسال مستقیم با idempotencyKey پایدار. در v1 بیزیک کد را می‌سازد.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"to\": \"{{mobile}}\",\n  \"templateId\": {{templateId}},\n  \"costConfirmation\": {\n    \"confirmed\": true,\n    \"costAmount\": {{amount}}\n  }\n}",
+              "raw": "{\n  \"to\": \"{{mobile}}\",\n  \"templateId\": {{templateId}}\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -425,7 +426,7 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/soap",
-            "description": "sms:single:send",
+            "description": "sms:single:send مبلغ برآورد همین پیام را در متغیر amount بگذارید. در تکرار، idempotencyKey را حفظ کنید.",
             "body": {
               "mode": "raw",
               "raw": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns=\"urn:bizik:sms:v1\">\n<s:Body><SendMessage><to>{{mobile}}</to><text>سفارش ثبت شد.</text><costConfirmation><confirmed>true</confirmed><costAmount>{{amount}}</costAmount></costConfirmation></SendMessage></s:Body>\n</s:Envelope>",
@@ -483,7 +484,7 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/soap",
-            "description": "sms:batch:send",
+            "description": "sms:batch:send مبلغ برآورد همین پیام را در متغیر amount بگذارید. در تکرار، idempotencyKey را حفظ کنید.",
             "body": {
               "mode": "raw",
               "raw": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns=\"urn:bizik:sms:v1\">\n<s:Body><SendBatch><recipients>{{mobile}}</recipients><recipients>{{mobile2}}</recipients><text>زمان مراجعه تغییر کرد.</text><costConfirmation><confirmed>true</confirmed><costAmount>{{amount}}</costAmount></costConfirmation></SendBatch></s:Body>\n</s:Envelope>",
@@ -572,7 +573,7 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/soap",
-            "description": "otp:send",
+            "description": "otp:send مبلغ برآورد همین پیام را در متغیر amount بگذارید. در تکرار، idempotencyKey را حفظ کنید.",
             "body": {
               "mode": "raw",
               "raw": "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns=\"urn:bizik:sms:v1\">\n<s:Body><SendOtp><to>{{mobile}}</to><templateId>{{templateId}}</templateId><costConfirmation><confirmed>true</confirmed><costAmount>{{amount}}</costAmount></costConfirmation></SendOtp></s:Body>\n</s:Envelope>",
