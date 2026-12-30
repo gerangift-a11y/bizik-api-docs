@@ -36,7 +36,12 @@ for (const file of ['README.md', 'index.html']) {
       else if (!href.startsWith('https://') && !href.startsWith('/'))
         assert.ok(existsSync(new URL('../' + href, import.meta.url)), href);
     }
-    assert.ok(doc.includes('https://www.bizik.ir/docs/webservice/v2#start'));
+    const links = new Map([...doc.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)]
+      .map(([, href, title]) => [title, new URL(href, 'https://www.bizik.ir').href]));
+    for (const title of ['ورود و دریافت کلید', 'وارد پنل شوید'])
+      assert.equal(links.get(title), 'https://www.bizik.ir/login?intent=api-keys');
+    assert.equal(links.get('وضعیت v2'), 'https://www.bizik.ir/docs/webservice/v2#health');
+    assert.equal(links.get('شروع سریع'), 'https://www.bizik.ir/docs/webservice/v2#start');
     assert.doesNotMatch(doc, /&quot;costConfirmation&quot;|"costConfirmation"|WEBSERVICE_SMS_DAILY_LIMIT/);
     assert.match(doc, /&lt;costConfirmation&gt;/);
     assert.match(doc, /202.{0,50}pending_approval.{0,50}صف بررسی مدیر/);

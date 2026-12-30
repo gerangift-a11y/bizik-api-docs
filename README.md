@@ -5,7 +5,8 @@
 <p><a href="Bizik-API-FA.pdf">مشاهدهٔ PDF</a> · <a href="https://github.com/gerangift-a11y/bizik-api-docs/raw/main/Bizik-API-FA.pdf">دانلود PDF</a> · <a href="https://github.com/gerangift-a11y/bizik-api-docs/raw/main/Bizik.postman_collection.json">مجموعهٔ Postman</a> · <a href="bizik-site.mjs">ابزار Node.js</a></p>
 <a name="p1"></a><h2>راهنمای اتصال به وب‌سرویس بیزیک</h2>
 <p>نسخهٔ v1  •  به‌روزرسانی ۹ دی ۱۴۰۵</p>
-<p>برای اتصال عملیاتی از <bdi>v1</bdi> استفاده کنید. دسترسی به امکانات <bdi>v2</bdi> محدود است. <a href="https://www.bizik.ir/docs/webservice/v2">وضعیت و نمونه‌کدهای v2</a> · <a href="https://www.bizik.ir/docs/webservice/v2#start">ورود و دریافت کلید</a></p>
+<p>برای اتصال عملیاتی از <bdi>v1</bdi> استفاده کنید. دسترسی به امکانات <bdi>v2</bdi> محدود است.</p>
+<p><a href="https://www.bizik.ir/docs/webservice/v2#health">وضعیت v2</a> · <a href="https://www.bizik.ir/docs/webservice/v2#start">شروع سریع</a> · <a href="https://www.bizik.ir/login?intent=api-keys">ورود و دریافت کلید</a></p>
 <div dir="ltr"><bdi dir="ltr">https://webservice.bizik.ir/v1</bdi> &nbsp; <small>REST  /  SOAP 1.1</small></div><p>
 <a href="#site-template"><strong>ارسال پیامک خدماتی با قالب</strong> <span>برای تأیید پرداخت یا ثبت سفارش، قالب آماده یا تأییدشده را انتخاب کنید.</span></a><br>
 <a href="#site-text"><strong>ارسال پیامک خدماتی بدون قالب</strong> <span>متن تراکنش یا پاسخ تیکت را مستقیم بفرستید. امضای درخواست الزامی است.</span></a></p>
@@ -18,7 +19,7 @@
 <p class="links"><a href="https://webservice.bizik.ir/v1/openapi.json">قرارداد OpenAPI</a> · <a href="https://webservice.bizik.ir/v1/soap?wsdl">قرارداد WSDL</a> · <a href="https://github.com/gerangift-a11y/bizik-api-docs">مستندات در GitHub</a></p>
 <a name="p2"></a><h2>کلید و نخستین درخواست</h2>
 <p>اتصال از سرور برنامه به بیزیک</p>
-<h3>۱. کلید بسازید</h3><p>با حساب مالک <a href="https://www.bizik.ir/docs/webservice/v2#start">وارد پنل شوید</a> و از «سرویس پیامک ← وب‌سرویس و API ← کلیدهای API» کلید بسازید. نام اتصال و فقط مجوزهای لازم را انتخاب کنید. برای شروع، مجوز ماندهٔ حساب را بگیرید. اگر وضعیت در انتظار تأیید است، درخواست بررسی را در پنل تکمیل کنید.</p>
+<h3>۱. کلید بسازید</h3><p>با حساب مالک <a href="https://www.bizik.ir/login?intent=api-keys">وارد پنل شوید</a> و از «سرویس پیامک ← وب‌سرویس و API ← کلیدهای API» کلید بسازید. نام اتصال و فقط مجوزهای لازم را انتخاب کنید. برای شروع، مجوز ماندهٔ حساب را بگیرید. اگر وضعیت در انتظار تأیید است، درخواست بررسی را در پنل تکمیل کنید.</p>
 <p>IP عمومی خروجی سرور را ثبت کنید. اگر آن را نمی‌دانید، یک درخواست مانده بفرستید و IP شناسایی‌شده را در پنل بررسی کنید. در صورت فعال بودن محدودیت کشور، تأیید IP ثابت به‌تنهایی کافی نیست. دسترسی هر سرویس به امکانات بستهٔ حساب هم بستگی دارد.</p>
 <h3>۲. کلید را روی سرور نگه دارید</h3><p>کلید کامل یک بار نمایش داده می‌شود. آن را به‌عنوان متغیر محرمانهٔ محیطی <code>BIZIK_API_KEY</code> به برنامه بدهید. کلید، متن خصوصی و کد ورود را در لاگ، آدرس، مخزن، مرورگر یا اپ عمومی قرار ندهید. «ایجاد مجدد API Key» کلید قبلی را باطل می‌کند. همهٔ مصرف‌کننده‌ها را به‌روزرسانی کنید.</p>
 <h3>۳. از همان سرور مانده بگیرید</h3><div dir="ltr"><bdi dir="ltr">GET /account/balance</bdi> &nbsp; <small>balance:read  |  reports:read</small></div><pre dir="ltr">BASE=https://webservice.bizik.ir/v1
