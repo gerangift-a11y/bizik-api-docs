@@ -96,7 +96,7 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/messages",
-            "description": "sms:single:send — ارسال مستقیم با idempotencyKey پایدار. عبور از سقف حساب با کسر اعتبار و ثبت در صف بررسی مدیر همراه است (202).",
+            "description": "sms:single:send — ارسال مستقیم با idempotencyKey پایدار. با عبور از سقف حساب، اعتبار هنگام ثبت کسر می‌شود و سفارش در صف بررسی مدیر می‌ماند (202 pending_approval). پایان سهمیهٔ خط اشتراکی خطای 429 SHARED_SERVICE_DAILY_LIMIT می‌دهد.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"to\": \"{{mobile}}\",\n  \"text\": \"سفارش ثبت شد.\"\n}",
@@ -146,7 +146,7 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/messages/batch",
-            "description": "sms:batch:send — ارسال مستقیم با idempotencyKey پایدار. عبور از سقف حساب با کسر اعتبار و ثبت در صف بررسی مدیر همراه است (202).",
+            "description": "sms:batch:send — ارسال مستقیم با idempotencyKey پایدار. با عبور از سقف حساب، اعتبار هنگام ثبت کسر می‌شود و سفارش در صف بررسی مدیر می‌ماند (202 pending_approval). پایان سهمیهٔ خط اشتراکی خطای 429 SHARED_SERVICE_DAILY_LIMIT می‌دهد.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"recipients\": [\n    \"{{mobile}}\",\n    \"{{mobile2}}\"\n  ],\n  \"text\": \"زمان مراجعه تغییر کرد.\"\n}",

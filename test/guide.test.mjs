@@ -39,7 +39,8 @@ for (const file of ['README.md', 'index.html']) {
     assert.ok(doc.includes('https://www.bizik.ir/docs/webservice/v2#start'));
     assert.doesNotMatch(doc, /&quot;costConfirmation&quot;|"costConfirmation"|WEBSERVICE_SMS_DAILY_LIMIT/);
     assert.match(doc, /&lt;costConfirmation&gt;/);
-    assert.match(doc, /صف بررسی مدیر/);
+    assert.match(doc, /202.{0,50}pending_approval.{0,50}صف بررسی مدیر/);
+    assert.match(doc, /SHARED_SERVICE_DAILY_LIMIT.{0,40}429/);
   });
 }
 

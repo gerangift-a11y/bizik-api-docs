@@ -312,7 +312,7 @@ site_transaction          site_ticket_reply</pre>
 <tr><td><code>BATCH_PROVIDER_UNSUPPORTED</code></td><td>خط دیگری با قابلیت ارسال گروهی انتخاب کنید.</td></tr>
 <tr><td><code>SMS_COST_CONFIRMATION_REQUIRED</code></td><td>در REST تغییر روش پرداخت را بررسی کنید. در SOAP مبلغ را با برآورد تازه تطبیق دهید.</td></tr>
 <tr><td><code>INSUFFICIENT_WALLET_BALANCE</code></td><td>موجودی بسته و کیف پول را بررسی کنید.</td></tr>
-<tr><td><code>SHARED_SERVICE_DAILY_LIMIT</code></td><td>سهمیهٔ خط اشتراکی تمام شده است. این محدودیت از سقف حساب جداست.</td></tr>
+<tr><td><code>SHARED_SERVICE_DAILY_LIMIT</code></td><td><code>429</code> یعنی سهمیهٔ خط اشتراکی تمام شده است. این محدودیت از سقف حساب جداست.</td></tr>
 <tr><td><code>SMS_ORDER_STATE_CONFLICT / SMS_PROVIDER_FAILED</code></td><td>پیش از هر تکرار، وضعیت سفارش را بخوانید.</td></tr>
 <tr><td><code>SMS_PATTERN_INPUT_CONFLICT / SMS_PATTERN_NOT_FOUND / SMS_PATTERN_VARIABLES_INVALID</code></td><td>شناسهٔ پترن، نبود text و ساختار variables.id را بررسی کنید.</td></tr>
 <tr><td><code>OPERATIONAL_SIGNATURE_INVALID</code></td><td>زمان، مسیر، امضا و هدر یکتایی را تطبیق دهید.</td></tr>
